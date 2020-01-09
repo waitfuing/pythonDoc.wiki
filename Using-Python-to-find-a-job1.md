@@ -90,13 +90,14 @@ structure = pd.DataFrame()
 structure['Address'] = address
 structure['Industry'] = industry
 if not os.path.exists('companies.xlsx'):
-    structure.to_excel('companies.xlsx')`
+    structure.to_excel('companies.xlsx')
+`
 
 Then we can see companies.xlsx in our working directory like this:
-![image](https://github.com/waitfuing/pythonDoc/blob/master/646.webp)
+![image](https://github.com/waitfuing/pythonDoc/blob/master/646.png)
 
 Open it, we can see exactly what we want:
-![image](https://github.com/waitfuing/pythonDoc/blob/master/647.webp)
+![image](https://github.com/waitfuing/pythonDoc/blob/master/647.png)
 
 Sixth, then we can delete some companies that we're not interested in  and save the resultes in another sheet. And we can open websites of companies that we are really interested and search vacancies. Then we can use xwings lib to help us finish reading excel files.
 
@@ -109,7 +110,8 @@ sht = wb.sheets['Sheet2']
 for cell in sht.range('B2:B3'):
     webbrowser.open(cell.value, new=2, autoraise=True)
 wb.close()
-app.quit()`
+app.quit()
+`
 
 Finally we can get what we want now. Although we can also code more to help us find vacancies pages, for instance, using keywords like career/vacacy/job, there are too many issues that we need to consider first. Therefore, we can leave this question in next lesson:)
 
