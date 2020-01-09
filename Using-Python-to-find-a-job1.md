@@ -110,8 +110,7 @@ sht = wb.sheets['Sheet2']
 for cell in sht.range('B2:B3'):
     webbrowser.open(cell.value, new=2, autoraise=True)
 wb.close()
-app.quit()
-`
+app.quit()`
 
 Finally we can get what we want now. Although we can also code more to help us find vacancies pages, for instance, using keywords like career/vacacy/job, there are too many issues that we need to consider first. Therefore, we can leave this question in next lesson:)
 
