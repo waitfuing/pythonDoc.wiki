@@ -20,6 +20,7 @@ Jupyter is an interactive IDE for python and it's really friendly for beginners.
 
 Third, using python to get the source code of a website:
 Click new on the top right corner of Jupyter. We need to import requests lib first, then just type requests.get(url) and we can get the source code of the address in most cases.
+
 `import requests
 url = 'https://www.**/accredited-employers-list'
 res = requests.get(url).text
@@ -50,6 +51,7 @@ We can use re.findall function to get all websites from the result.
 import pandas as pd
 text = '"secondary_data": .*?"url": "(.*?)"'
 info = re.findall(text, res, re.S)`
+
 ![image](https://github.com/waitfuing/pythonDoc/blob/master/644.webp)
 
 Then we can use info list to open these websites or store the websites to excel by iterating info variable. We need to import webbrowser lib to finish this job. But be careful! There are more than one thousand websites in info. So we'd better not open too many websites at once.
@@ -75,11 +77,9 @@ for i in info:
     industry.append(desc[0])
 print(address)
 print(industry)`
+
 Then we can see exactly what we want in pair.
 ![image](https://github.com/waitfuing/pythonDoc/blob/master/645.webp)
-
-
-
 
 Fifth, how to store these results to excel then we can use them anytime when we need. It's really simple by using Pandas.DataFrame.
 
@@ -91,6 +91,7 @@ structure['Address'] = address
 structure['Industry'] = industry
 if not os.path.exists('companies.xlsx'):
     structure.to_excel('companies.xlsx')`
+
 Then we can see companies.xlsx in our working directory like this:
 ![image](https://github.com/waitfuing/pythonDoc/blob/master/646.webp)
 
@@ -109,6 +110,7 @@ for cell in sht.range('B2:B3'):
     webbrowser.open(cell.value, new=2, autoraise=True)
 wb.close()
 app.quit()`
+
 Finally we can get what we want now. Although we can also code more to help us find vacancies pages, for instance, using keywords like career/vacacy/job, there are too many issues that we need to consider first. Therefore, we can leave this question in next lesson:)
 
 
